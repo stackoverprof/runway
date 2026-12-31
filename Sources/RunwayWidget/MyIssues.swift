@@ -37,7 +37,7 @@ struct AssignedIssue: Identifiable, Equatable {
     private(set) var clusterPulls: [String: [LinkedPull]] = [:]
     @ObservationIgnored private var pollTask: Task<Void, Never>?
 
-    static let owner = "ACME-IO"
+    static let owner = UserDefaults.standard.string(forKey: "widget.owner") ?? "ACME-IO"
     static let clusterColor = "5319e7"
 
     func startPolling(every seconds: UInt64 = 120) {

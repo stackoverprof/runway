@@ -15,7 +15,7 @@
 set -euo pipefail
 
 issue="${1:?usage: publish-to-issue.sh <issue> [repo]}"
-repo="${2:-ACME-IO/monorepo}"
+repo="${2:-${RUNWAY_REPOSITORY:-ACME-IO/monorepo}}"
 branch="walkthrough-assets"
 # Runway passes both of these, so no folder layout is assumed. The old
 # paths stay as a fallback for a shell started outside Runway.
